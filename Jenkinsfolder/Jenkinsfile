@@ -1,0 +1,33 @@
+pipeline{
+    agent any
+
+    tools{
+        mvn 'Maven_new'
+        jdk 'JDK-11'
+    }
+
+    stages{
+        stage("Verify Java from Jenkins"){
+            steps{
+                bat 'javac -version'
+                bat 'java -version'
+            }
+        }
+
+        stage("Verify Maven from Jenkins"){
+            steps{
+                bat 'mvn -version'
+            }
+
+        }
+    }
+    post{
+        success{
+            echo 'Pipeline executed succesfully'
+        }
+
+        failure{
+            echo 'Pipeline failed'
+        }
+    }
+}
