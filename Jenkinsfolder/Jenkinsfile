@@ -2,7 +2,7 @@ pipeline{
     agent any
 
     tools{
-        mvn 'Maven_new'
+        maven 'Maven_new'
         jdk 'JDK-11'
     }
 
