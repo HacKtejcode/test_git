@@ -20,6 +20,13 @@ pipeline{
             }
 
         }
+
+        stage("Java system path ")
+        {
+            steps{
+                bat '"C:\\Program Files\\Java\\jdk-21\\bin\\java.exe" -version'
+            }
+        }
     }
     post{
         success{
